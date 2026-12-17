@@ -1,0 +1,133 @@
+// Contrat de l'agence (TP 4, HAI704I, étape A5).
+//
+// L'agence est un SERVEUR pour le comparateur, et un CLIENT pour les hôtels. Ce contrat
+// est le sien : le comparateur ne connaît PAS celui de l'hôtel (il ne dépend que de ce
+// fichier). C'est pourquoi Sejour, Personne et la photo sont redéclarés ici : deux
+// contrats indépendants peuvent évoluer séparément, et l'agence reste libre de montrer au
+// comparateur autre chose que ce que l'hôtel lui dit.
+syntax = "proto3";
+
+package hai704i.agence.v1;
+
+option java_multiple_files = true;
+option java_package = "hai704i.agence.contrat.v1";
+option java_outer_classname = "AgenceProto";
+
+service Agence {
+  // FLUX SERVEUR : chaque offre est envoyée dès que l'hôtel qui la propose a répondu,
+  // sans attendre le plus lent. Voir EvenementRecherche.
+  rpc Rechercher(RechercherRequete) returns (stream EvenementRecherche);
+
+  rpc Consulter(ConsulterRequete) returns (ConsulterReponse);
+  rpc ObtenirPhoto(ObtenirPhotoRequete) returns (ObtenirPhotoReponse);
+  rpc Reserver(ReserverRequete) returns (ReserverReponse);
+}
+
+message Sejour {
+  string date_arrivee = 1;   // date civile ISO 8601
+  string date_depart = 2;
+  int32 nb_personnes = 3;
+}
+
+message RechercherRequete {
+  Sejour sejour = 1;
+  optional int64 prix_max_centimes = 2;   // absent : pas de plafond
+}
+
+// Un message du flux de recherche. Trois sortes de messages, UN SEUL champ posé (oneof) :
+//   offre  : une offre d'un hôtel qui a répondu
+//   echec  : un hôtel qui n'a PAS répondu, nommé, avec la cause
+//   bilan  : toujours le dernier message avant la fin normale du flux
+//
+// Pourquoi un oneof plutôt qu'un champ « echecs » dans chaque message, ou les métadonnées
+// de fin (trailers) ? Les échecs arrivent DANS L'ORDRE avec les offres, au fil de l'eau,
+// et typés : le comparateur peut afficher « Hôtel Lent : trop lent » dès qu'on le sait,
+// pas seulement à la fin. Les trailers n'arrivent qu'à la fin et ne sont que des chaînes.
+// Et ajouter une sorte de message plus tard est compatible (nouveau membre du oneof).
+message EvenementRecherche {
+  oneof evenement {
+    OffreAgence offre = 1;
+    HotelEnEchec echec = 2;
+    Bilan bilan = 3;
+  }
+}
+
+message OffreAgence {
+  // IDENTIFIANT OPAQUE, unique à travers TOUS les hôtels de l'agence :
+  // "<code_hotel>|<identifiant de l'offre chez l'hôtel>". Deux hôtels peuvent employer
+  // les mêmes identifiants de chambre ; le préfixe les distingue.
+  string id_offre = 1;
+  string code_hotel = 2;
+  string nom_hotel = 3;
+  int32 etoiles = 4;
+  string ville = 5;
+  string adresse = 6;        // adresse lisible, déjà composée par l'agence
+  string type_chambre = 7;
+  int32 nb_lits = 8;
+  Sejour sejour = 9;
+  int32 nuits = 10;
+  int64 prix_sejour_centimes = 11;   // centimes d'euro, au tarif de CETTE agence chez cet hôtel
+  bool photo_disponible = 12;
+}
+
+message HotelEnEchec {
+  string code_hotel = 1;
+  string nom_hotel = 2;
+  CauseEchec cause = 3;
+  string detail = 4;         // phrase lisible pour un humain
+}
+
+// Pourquoi un hôtel n'a pas répondu. Un refus métier n'est pas une panne, et un hôtel
+// injoignable n'est pas un hôtel lent : chaque cas demande une réaction différente.
+enum CauseEchec {
+  CAUSE_NON_PRECISEE = 0;    // valeur par défaut proto3 : jamais envoyée volontairement
+  CAUSE_INJOIGNABLE = 1;     // l'hôtel est arrêté, ou le réseau le coupe
+  CAUSE_TROP_LENT = 2;       // l'hôtel n'a pas répondu avant la deadline de l'agence
+  CAUSE_IDENTITE_REFUSEE = 3;// l'hôtel ne reconnaît pas l'agence (id ou secret)
+  CAUSE_NON_AUTORISEE = 4;   // l'hôtel connaît l'agence mais lui refuse cette opération
+  CAUSE_ERREUR_HOTEL = 5;    // panne interne de l'hôtel
+  CAUSE_DEMANDE_REFUSEE = 6; // l'hôtel juge la demande invalide (dates, personnes...)
+}
+
+message Bilan {
+  int32 hotels_interroges = 1;
+  int32 hotels_ayant_repondu = 2;   // répondu, même sans offre
+}
+
+message ConsulterRequete {
+  string id_offre = 1;       // l'identifiant composé reçu dans OffreAgence
+}
+
+message ConsulterReponse {
+  OffreAgence offre = 1;
+}
+
+message ObtenirPhotoRequete {
+  string id_offre = 1;
+}
+
+message ObtenirPhotoReponse {
+  bytes contenu = 1;
+  string type_media = 2;
+}
+
+message Personne {
+  string nom = 1;
+  string prenom = 2;
+}
+
+message ReserverRequete {
+  // Créée par le COMPARATEUR (un UUID), transmise telle quelle par l'agence à l'hôtel :
+  // la clé voyage du comparateur jusqu'à la base de l'hôtel.
+  string cle_idempotence = 1;
+  string id_offre = 2;
+  Personne client = 3;
+}
+
+message ReserverReponse {
+  string reference = 1;
+  bool rejeu = 2;
+  string id_offre = 3;
+  int64 prix_sejour_centimes = 4;
+  string nom_hotel = 5;
+}

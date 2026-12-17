@@ -1,0 +1,151 @@
+// Contrat de l'hôtel (TP 4, HAI704I, étape A1)
+//
+// Ce que l'agence demande à l'hôtel : chercher des offres pour un séjour, consulter
+// une offre, voir la photo de la chambre, réserver. Quatre questions, quatre méthodes,
+// chacune avec SA requête et SA réponse : une méthode peut ainsi évoluer (ajouter un
+// champ) sans toucher aux autres.
+//
+// Ce qui ne figure PAS dans les messages :
+//   - l'identité de l'agence et son secret   -> métadonnées (x-agence-id, x-agence-secret)
+//   - le prix de base d'une chambre          -> ne sort jamais de l'hôtel
+//   - le tarif partenaire (90 %, 105 %...)   -> secret commercial de l'hôtel
+//   - la deadline                            -> posée par l'appelant sur l'appel, pas ici
+syntax = "proto3";
+
+// Paquet Protobuf : l'espace de noms du contrat, VISIBLE SUR LE FIL
+// Le chemin HTTP/2 d'un appel est /hai704i.hotel.v1.Hotel/Rechercher
+// Le suffixe v1 permet un jour de publier une v2 à côté, sans casser les clients v1
+package hai704i.hotel.v1;
+
+// Options Java : elles n'affectent QUE le code engendré, jamais le fil
+option java_multiple_files = true;
+option java_package = "hai704i.hotel.contrat.v1";
+option java_outer_classname = "HotelProto";
+
+// L'hôtel, vu par ses agences partenaires.
+service Hotel {
+  // Les offres de l'hôtel pour un séjour, au tarif de l'agence qui appelle
+  // Unaire : l'hôtel a peu de chambres, la liste est bornée et se calcule d'un coup
+  rpc Rechercher(RechercherRequete) returns (RechercherReponse);
+
+  // Le détail d'une offre, par son identifiant.
+  rpc Consulter(ConsulterRequete) returns (ConsulterReponse);
+
+  // La photo de la chambre d'une offre. Méthode À PART : voir ObtenirPhotoReponse
+  rpc ObtenirPhoto(ObtenirPhotoRequete) returns (ObtenirPhotoReponse);
+
+  // Réserve une offre: Rejouable sans doublon grâce à cle_idempotence
+  rpc Reserver(ReserverRequete) returns (ReserverReponse);
+}
+
+// ---------------------------------------------------------------- éléments communs
+
+// Un séjour: Les dates sont des DATES CIVILES au format ISO 8601 ("2026-12-20"),
+// pas des instants : « arrive le 20 décembre » ne dépend d'aucun fuseau horaire.
+// Un Timestamp (secondes depuis 1970 en UTC) ferait arriver le client le 19 ou le 21
+// selon le fuseau et ajouterait une heure qui n'existe pas dans le besoin
+message Sejour {
+  string date_arrivee = 1;   // "2026-12-20" ; la nuit du 20 est la première nuit
+  string date_depart = 2;    // "2026-12-23" ; la nuit du 23 n'est PAS comptée
+  int32 nb_personnes = 3;    // de 1 à 10 ; 0 n'est pas une valeur légitime
+}
+
+message Adresse {
+  string pays = 1;
+  string ville = 2;
+  string rue = 3;
+  string numero = 4;         // chaîne : "12 bis" est un numéro
+}
+
+message InfoHotel {
+  string nom = 1;
+  Adresse adresse = 2;
+  int32 etoiles = 3;         // de 1 à 5
+}
+
+// Une offre : une chambre LIBRE pour un séjour, au prix de l'agence qui demande
+message Offre {
+  // Identifiant opaque pour l'agence ; elle le rend tel quel à Consulter, ObtenirPhoto
+  // et Reserver. Il est unique DANS un hôtel, pas entre hôtels (l'agence le préfixe).
+  string id_offre = 1;
+  string type_chambre = 2;
+  int32 nb_lits = 3;
+  Sejour sejour = 4;
+  int32 nuits = 5;
+  // Prix en CENTIMES D'EURO, entier 64 bits : 27000 = 270,00 EUR.
+  // Jamais de float ni de double : 0,1 + 0,2 != 0,3 en binaire et un prix doit être exact.
+  // La devise est EUR, fixée par le contrat (pas de champ : une seule valeur possible).
+  int64 prix_nuit_centimes = 6;
+  int64 prix_sejour_centimes = 7;
+  // La photo existe-t-elle ? (la photo elle-même est servie par ObtenirPhoto)
+  bool photo_disponible = 8;
+  // Numéro 9 : volontairement libre (l'étape A7 y ajoute un champ)
+}
+
+// -------------------------------- Rechercher --------------------------------
+
+message RechercherRequete {
+  Sejour sejour = 1;
+  // PRÉSENCE EXPLICITE : "pas de plafond" (champ absent) n'est pas "plafond de 0"
+  // (champ présent, valeur 0). Sans optional, le serveur lirait 0 dans les deux cas et
+  // ne rendrait plus rien (piège 5 de l'annexe 1). On teste hasPrixMaxCentimes()
+  optional int64 prix_max_centimes = 2;
+}
+
+message RechercherReponse {
+  InfoHotel hotel = 1;       // de quoi présenter les offres (nom, adresse, étoiles)
+  repeated Offre offres = 2; // JAMAIS null ; liste vide si aucune chambre libre (pas une erreur)
+}
+
+// ------------------------------ Consulter ----------------------------------
+
+message ConsulterRequete {
+  string id_offre = 1;
+}
+
+message ConsulterReponse {
+  InfoHotel hotel = 1;
+  Offre offre = 2;
+}
+
+// ------------------------------ ObtenirPhoto ----------------------------------
+
+message ObtenirPhotoRequete {
+  string id_offre = 1;
+}
+
+// La photo voyage en BINAIRE (bytes) avec son type de média
+//  - Pas en base64 dans une string : base64 gonfle les octets de 33 %, coûte un
+//    encodage et un décodage et une string Protobuf doit être de l'UTF-8 valide
+//  - Postman l'AFFICHE en base64 uniquement parce que sa représentation JSON de
+//    Protobuf code les champs bytes en base64. Sur le fil, ce sont des octets bruts
+// Photo À PART et non dans la recherche : une recherche rend plusieurs offres, la
+// plupart ne seront jamais regardées en détail ; y embarquer N images alourdirait chaque
+// recherche (et approcherait la limite de 4 Mio par message). L'agence demande la photo
+// seulement quand quelqu'un la veut
+message ObtenirPhotoReponse {
+  bytes contenu = 1;
+  string type_media = 2;     // "image/jpeg", "image/png"
+}
+
+// ----------------------------- Reserver -----------------------------------
+
+message Personne {
+  string nom = 1;
+  string prenom = 2;
+}
+
+message ReserverRequete {
+  // Choisie par l'APPELANT (un UUID), conservée par l'hôtel avec la réservation
+  // Rejouer la demande avec la même clé rend la même réservation, sans doublon
+  string cle_idempotence = 1;
+  string id_offre = 2;
+  Personne client = 3;       // la personne principale (aucune donnée de paiement)
+}
+
+message ReserverReponse {
+  string reference = 1;      // "PEY-7F3A9C21"
+  bool rejeu = 2;            // vrai : cette réponse est un rejeu, rien de nouveau n'a été réservé
+  string id_offre = 3;
+  int64 prix_sejour_centimes = 4;   // le prix FIGÉ à la première réservation
+}

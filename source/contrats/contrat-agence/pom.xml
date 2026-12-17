@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Le contrat agence : ce module ne contient AUCUN code ecrit a la main,
+  seulement le .proto et ce que protoc en engendre a chaque construction
+  (target/generated-sources/protobuf/). Il ne depend de rien qui appartienne
+  a un processus. Les processus qui parlent ce contrat en dependent.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>fr.umontpellier.hai704i</groupId>
+    <artifactId>tp4-grpc</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <artifactId>contrat-agence</artifactId>
+
+  <dependencies>
+    <!-- messages engendres -->
+    <dependency>
+      <groupId>io.grpc</groupId>
+      <artifactId>grpc-protobuf</artifactId>
+    </dependency>
+    <!-- stubs et classe de base du service engendres -->
+    <dependency>
+      <groupId>io.grpc</groupId>
+      <artifactId>grpc-stub</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- version, protoc et greffon gRPC : configures par le parent Spring Boot -->
+      <plugin>
+        <groupId>io.github.ascopes</groupId>
+        <artifactId>protobuf-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
