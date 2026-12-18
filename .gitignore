@@ -12,3 +12,7 @@ target/
 
 donnees/
 **/donnees
+
+~$*
+*.tmp
+*.mv.db
