@@ -69,7 +69,7 @@ public class FenetreComparateur extends JFrame {
     private DemandeReservation derniereDemande;
 
     public FenetreComparateur(Comparateur comparateur, List<String> agences, Runnable surFermeture) {
-        super("Comparateur d'offres d'hôtels (gRPC) — " + String.join(", ", agences));
+        super("Comparateur d'offres d'hôtels (gRPC) - " + String.join(", ", agences));
         this.comparateur = comparateur;
         setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
@@ -170,7 +170,7 @@ public class FenetreComparateur extends JFrame {
             String texte = champPlafond.getText();
             plafond = texte == null || texte.isBlank() ? null : Montants.centimes(texte);
         } catch (DateTimeParseException e) {
-            erreur("Date illisible : utilisez le format AAAA-MM-JJ.");
+            erreur("Date illisible : utilisez le format AAAA-MM-JJ");
             return;
         } catch (IllegalArgumentException e) {
             erreur(e.getMessage());
@@ -200,7 +200,7 @@ public class FenetreComparateur extends JFrame {
                 SwingUtilities.invokeLater(() -> {
                     modele.remplacerParClassement(classement);
                     etat.setText((annulee ? "Recherche annulée" : "Recherche terminée") + " : " + classement.size()
-                            + " offre(s), classées par prix.");
+                            + " offre(s), classées par prix");
                     etatBoutons(false);
                 });
             }
@@ -216,13 +216,13 @@ public class FenetreComparateur extends JFrame {
             Photo photo = detail.photo() ? comparateur.photo(offre) : null;
             return new Object[]{detail, photo};
         }, resultat -> {
-            etat.setText("Prêt.");
+            etat.setText("Prêt");
             afficherDetail((Offre) resultat[0], (Photo) resultat[1]);
         });
     }
 
     private void afficherDetail(Offre d, Photo photo) {
-        JDialog boite = new JDialog(this, "Offre — " + d.hotel(), true);
+        JDialog boite = new JDialog(this, "Offre - " + d.hotel(), true);
         JTextArea texte = new JTextArea(
                 d.hotel() + " " + d.etoilesTexte() + "\n" + d.adresse() + "\n\n"
                         + "Chambre : " + d.chambre() + ", " + d.lits() + " lit(s)\n"
@@ -240,7 +240,7 @@ public class FenetreComparateur extends JFrame {
             pied.add(enregistrer);
             boite.add(pied, BorderLayout.SOUTH);
         } else {
-            boite.add(new JLabel("Pas de photo pour cette chambre.", JLabel.CENTER), BorderLayout.CENTER);
+            boite.add(new JLabel("Pas de photo pour cette chambre", JLabel.CENTER), BorderLayout.CENTER);
         }
         boite.pack();
         boite.setLocationRelativeTo(this);
@@ -268,7 +268,7 @@ public class FenetreComparateur extends JFrame {
         formulaire.add(new JLabel("Prénom"));
         formulaire.add(prenom);
         int reponse = JOptionPane.showConfirmDialog(this, formulaire,
-                "Réserver : " + offre.hotel() + " — " + offre.prixTexte(), JOptionPane.OK_CANCEL_OPTION);
+                "Réserver : " + offre.hotel() + " - " + offre.prixTexte(), JOptionPane.OK_CANCEL_OPTION);
         if (reponse != JOptionPane.OK_OPTION) {
             return;
         }
