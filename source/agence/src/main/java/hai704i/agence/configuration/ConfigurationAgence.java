@@ -7,7 +7,7 @@ import java.util.concurrent.Executors;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** Assemble les objets de l'agence. Le métier ({@code ServiceAgence}) reste libre de tout Spring. */
+/** Assemble les objets de l'agence. Le métier (ServiceAgence) reste libre de tout Spring. */
 @Configuration
 public class ConfigurationAgence {
 
@@ -20,7 +20,7 @@ public class ConfigurationAgence {
         return new ConnexionsHotels(p);
     }
 
-    /** Un fil par hôtel interrogé en même temps ; fils « démon » pour ne pas retenir la JVM. */
+    /** Un fil par hôtel interrogé en même temps ; fils (démon) pour ne pas retenir la JVM. */
     @Bean(destroyMethod = "shutdownNow")
     ExecutorService filsDeRecherche() {
         return Executors.newCachedThreadPool(r -> {

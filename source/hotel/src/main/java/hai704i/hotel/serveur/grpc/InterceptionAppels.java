@@ -15,14 +15,9 @@ import org.springframework.stereotype.Component;
 
 /**
  * Un intercepteur serveur : il voit passer chaque appel AVANT le service et APRÈS sa fin.
- *
- * <p>Il fait deux choses, et AUCUNE ne décide de rien :
- * <ol>
- *   <li>il lit l'identité de l'agence dans les métadonnées (« x-agence-id », « x-agence-secret »)
- *       et la dépose dans le Context : le service la vérifiera (voir Partenaires) ;</li>
- *   <li>il journalise la méthode, l'agence (JAMAIS son secret) et le statut final.</li>
- * </ol>
- * {@code @GlobalServerInterceptor} : Spring l'applique à tous les services du serveur.
+ - il lit l'identité de l'agence dans les métadonnées (« x-agence-id », « x-agence-secret »)
+       et la dépose dans le Context : le service la vérifiera (voir Partenaires) ;
+ - il journalise la méthode, l'agence (JAMAIS son secret) et le statut final
  */
 @Component
 @GlobalServerInterceptor
@@ -50,7 +45,7 @@ public class InterceptionAppels implements ServerInterceptor {
                 super.close(statut, fin);
             }
         };
-        // Valeurs vides plutôt que nulles : Context.withValue n'a pas à gérer le cas « absent ».
+        // Valeurs vides plutôt que nulles
         Context contexte = Context.current()
                 .withValue(ContexteAppel.AGENCE_ID, agence == null ? "" : agence)
                 .withValue(ContexteAppel.AGENCE_SECRET, secret == null ? "" : secret);

@@ -21,9 +21,8 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 
 /**
- * La console. Elle ne construit AUCUN message gRPC et ne connaît AUCUN statut : elle parle au
- * {@link Comparateur} (métier) et lit des {@link EchecAgence} dans le vocabulaire du comparateur.
- * Tout ce qui est gRPC vit dans le paquetage client.
+  La console : elle parle au Comparateur (métier) et lit des EchecAgence dans le vocabulaire du comparateur.
+  Tout ce qui est gRPC vit dans le paquetage client.
  */
 public class ConsoleComparateur {
 
@@ -94,15 +93,15 @@ public class ConsoleComparateur {
     }
 
     private void aide() {
-        sortie.println("Commandes : chercher | offres | voir N | photo N | reserver N | rejouer | aide | quitter");
-        sortie.println("  chercher   lance une recherche chez toutes les agences (offres au fil de l'eau)");
-        sortie.println("  voir N     détail de l'offre n° N du dernier classement");
-        sortie.println("  photo N    reçoit la photo de la chambre, l'enregistre et l'ouvre");
-        sortie.println("  reserver N réserve l'offre n° N et affiche la référence");
-        sortie.println("  rejouer    renvoie la dernière réservation TELLE QUELLE (même clé : pas de doublon)");
+        sortie.println("Commandes à taper : chercher | offres | voir N | photo N | reserver N | rejouer | aide | quitter");
+        sortie.println("1- chercher   : lance une recherche chez toutes les agences (offres au fil de l'eau)");
+        sortie.println("2- voir N     : détail de l'offre n° N du dernier classement");
+        sortie.println("3- photo N    : reçoit la photo de la chambre, l'enregistre et l'ouvre");
+        sortie.println("4- reserver N : réserve l'offre n° N et affiche la référence");
+        sortie.println("5- rejouer    : renvoie la dernière réservation TELLE QUELLE (même clé : pas de doublon)");
     }
 
-    // ------------------------------------------------------------ chercher
+    // ---------------------------- chercher --------------------------------
 
     private void chercher() throws IOException, InterruptedException {
         LocalDate demain = LocalDate.now().plusDays(30);
@@ -142,7 +141,7 @@ public class ConsoleComparateur {
 
     private void afficherClassement() {
         if (classement.isEmpty()) {
-            sortie.println("Aucune offre. (Une recherche sans résultat n'est pas une erreur.)");
+            sortie.println("Aucune offre");
             return;
         }
         sortie.println("Classement final par prix :");
@@ -156,7 +155,7 @@ public class ConsoleComparateur {
                 o.etoilesTexte(), o.chambre(), o.lits(), o.nuits(), o.agence());
     }
 
-    // ------------------------------------------------- voir, photo, réserver
+    // --------------- voir, photo, réserver ----------------------------------
 
     private void voir(Offre o) {
         Offre d = comparateur.consulter(o);
@@ -217,7 +216,7 @@ public class ConsoleComparateur {
         }
     }
 
-    // ------------------------------------------------------------ saisie
+    // ------------------------ saisie ------------------------------------
 
     private Offre numero(String[] mots) {
         if (classement.isEmpty()) {

@@ -28,12 +28,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
 /**
- * LA couche cliente gRPC du comparateur : tout ce qui touche à gRPC (stubs, deadlines, flux, statuts)
- * est ici, et seulement ici. La CLI et la fenêtre n'importent rien de io.grpc ni de contrat.v1.
- *
- * <p>Le canal est reçu DÉJÀ construit : un canal par agence, créé une fois au démarrage (voir
- * Application) et fermé à l'arrêt. Les stubs, légers, sont fabriqués par appel parce que la
- * DEADLINE est portée par le stub.
+   LA couche cliente gRPC du comparateur : tout ce qui touche à gRPC (stubs, deadlines, flux, statuts)
+   est ici, et seulement ici. La CLI et la fenêtre n'importent rien de io.grpc ni de contrat.v1.
  */
 public class ClientAgence implements PasserelleAgence {
 
@@ -64,9 +60,6 @@ public class ClientAgence implements PasserelleAgence {
 
     /**
      * Lit le flux de l'agence : chaque offre est passée à l'écouteur DÈS QU'ELLE ARRIVE.
-     *
-     * <p>L'appel est lancé dans un contexte ANNULABLE : annuler ce contexte interrompt l'appel côté
-     * comparateur ET prévient l'agence (qui cesse alors d'envoyer et d'attendre ses hôtels).
      */
     @Override
     public void rechercher(Sejour sejour, Long prixMaxCentimes, EcouteurAgence ecouteur, Annulation annulation) {
@@ -143,12 +136,12 @@ public class ClientAgence implements PasserelleAgence {
     }
 
     /**
-     * Le statut gRPC devient un échec dans le vocabulaire du comparateur.
-     *
-     * <p>UNAVAILABLE et DEADLINE_EXCEEDED peuvent venir de DEUX endroits : de NOTRE canal (l'agence est
-     * arrêtée ou lente) ou de l'AGENCE qui relaie l'échec d'un hôtel (dans ce cas elle a joint une
-     * description : « Hotel Lent : pas de réponse dans le délai »). Un échec de notre propre canal n'a
-     * pas de description écrite par l'agence : on le reconnaît à sa cause, ou à son texte standard.
+       Le statut gRPC devient un échec dans le vocabulaire du comparateur.
+
+       UNAVAILABLE et DEADLINE_EXCEEDED peuvent venir de DEUX endroits : de NOTRE canal (l'agence est
+       arrêtée ou lente) ou de l'AGENCE qui relaie l'échec d'un hôtel (dans ce cas elle a joint une
+       description : « Hotel Lent : pas de réponse dans le délai »). Un échec de notre propre canal n'a
+       pas de description écrite par l'agence : on le reconnaît à sa cause, ou à son texte standard.
      */
     static EchecAgence traduire(StatusRuntimeException e) {
         Status s = e.getStatus();

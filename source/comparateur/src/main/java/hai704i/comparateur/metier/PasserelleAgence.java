@@ -1,9 +1,7 @@
 package hai704i.comparateur.metier;
 
 /**
- * Ce que le métier du comparateur attend d'UNE agence. Aucune classe gRPC ici : la réalisation réseau
- * (client/ClientAgence) est seule à connaître stubs, canaux et statuts ; les tests utilisent de fausses
- * agences. Chaque méthode peut lever {@link EchecAgence}.
+  Ce que le métier du comparateur attend d'UNE agence
  */
 public interface PasserelleAgence {
 

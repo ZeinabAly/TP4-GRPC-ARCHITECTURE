@@ -1,8 +1,8 @@
 package hai704i.comparateur.metier;
 
 /**
- * Pourquoi un appel à une agence a échoué, dans le VOCABULAIRE DU COMPARATEUR. La CLI et l'interface
- * graphique n'ont jamais à connaître un statut gRPC : la couche cliente les traduit en natures.
+  Pourquoi un appel à une agence a échoué, dans le VOCABULAIRE DU COMPARATEUR. La CLI et l'interface
+  graphique n'ont jamais à connaître un statut gRPC : la couche cliente les traduit en natures.
  */
 public class EchecAgence extends RuntimeException {
 

@@ -1,9 +1,9 @@
 package hai704i.agence.metier;
 
 /**
- * Pourquoi un appel à un hôtel a échoué, dans le VOCABULAIRE DE L'AGENCE (et non en codes gRPC).
- * La couche cliente gRPC traduit chaque statut reçu en l'une de ces natures ; le métier de l'agence
- * ne voit jamais un statut.
+   Pourquoi un appel à un hôtel a échoué, dans le VOCABULAIRE DE L'AGENCE (et non en codes gRPC).
+   La couche cliente gRPC traduit chaque statut reçu en l'une de ces natures ; le métier de l'agence
+   ne voit jamais un statut.
  */
 public class EchecHotel extends RuntimeException {
 

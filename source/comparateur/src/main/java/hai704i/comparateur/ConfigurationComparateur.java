@@ -11,13 +11,13 @@ import java.util.List;
 import java.util.Properties;
 
 /**
- * La configuration du comparateur (config/comparateur.properties) : la liste des agences à interroger
- * (nom + « hote:port ») et les délais. Ajouter une agence = ajouter des lignes, sans recompiler.
+   La configuration du comparateur (config/comparateur.properties) : la liste des agences à interroger
+   (nom + « hote:port ») et les délais. Ajouter une agence = ajouter des lignes, sans recompiler.
  */
 public record ConfigurationComparateur(List<AgenceConfig> agences, long delaiAppelMs, long delaiRechercheMs,
                                        long delaiReservationMs) {
 
-    /** @param cible « hote:port », sans http:// */
+
     public record AgenceConfig(String nom, String cible) { }
 
     public static ConfigurationComparateur lire(Path fichier) throws IOException {

@@ -34,8 +34,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * L'agence en tant que SERVEUR, appelée par un vrai stub sur un canal en mémoire, au-dessus de faux
- * hôtels : le flux (offres, échecs nommés, bilan en dernier), l'annulation, les statuts des unaires.
+  L'agence en tant que SERVEUR, appelée par un vrai stub sur un canal en mémoire, au-dessus de faux
+  hôtels : le flux (offres, échecs nommés, bilan en dernier), l'annulation, les statuts des unaires.
  */
 class ServiceAgenceGrpcTest {
 

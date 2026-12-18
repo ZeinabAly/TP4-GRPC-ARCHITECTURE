@@ -28,13 +28,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
 /**
- * LA couche cliente gRPC de l'agence : tout ce qui touche à gRPC côté « agence -> hôtel » est ici
- * (stubs, métadonnées, deadlines, statuts). Le métier ({@code ServiceAgence}) ne voit que
- * l'interface {@link PasserelleHotel} et l'exception {@link EchecHotel}.
- *
- * <p>Le canal est reçu DÉJÀ construit : il est créé UNE fois par hôtel au démarrage et fermé à
- * l'arrêt (voir ConnexionsHotels). Les stubs, eux, sont légers et immuables : on en fabrique un par
- * appel, parce que la DEADLINE est portée par le stub.
+ * LA couche cliente gRPC de l'agence
  */
 public class ClientHotel implements PasserelleHotel {
 

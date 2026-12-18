@@ -11,11 +11,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Une recherche EN COURS : interroge toutes les agences en même temps (un fil par agence), publie chaque
- * résultat dès qu'il arrive, puis le classement final. Se laisse annuler.
- *
- * <p>Les fils des agences ne font que RECEVOIR ; tout ce qui sort vers l'interface passe par UN seul fil
- * de publication, donc l'écouteur n'est jamais appelé deux fois en même temps.
+   Une recherche EN COURS : interroge toutes les agences en même temps (un fil par agence), publie chaque
+   résultat dès qu'il arrive, puis le classement final. Se laisse annuler.
  */
 public final class Recherche {
 

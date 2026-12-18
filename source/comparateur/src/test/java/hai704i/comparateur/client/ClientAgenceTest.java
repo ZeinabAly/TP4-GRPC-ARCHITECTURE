@@ -44,9 +44,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * La couche cliente gRPC du comparateur, face à une FAUSSE agence écrite ici (le comparateur ne
- * dépend que du contrat de l'agence). Vérifie : plafond présent/absent, flux lu au fil de l'eau,
- * annulation propagée à l'agence, deadline, rejeu avec la même clé, et la traduction de chaque statut.
+   La couche cliente gRPC du comparateur, face à une FAUSSE agence écrite ici (le comparateur ne
+   dépend que du contrat de l'agence). Vérifie : plafond présent/absent, flux lu au fil de l'eau,
+   annulation propagée à l'agence, deadline, rejeu avec la même clé, et la traduction de chaque statut.
  */
 class ClientAgenceTest {
 

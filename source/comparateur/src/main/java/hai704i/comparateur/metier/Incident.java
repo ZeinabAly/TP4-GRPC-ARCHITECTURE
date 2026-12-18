@@ -1,9 +1,9 @@
 package hai704i.comparateur.metier;
 
 /**
- * Quelqu'un n'a pas répondu à la recherche : une agence entière, ou un hôtel d'une agence.
- *
- * @param hotel null quand c'est l'agence elle-même qui est en défaut
+   Quelqu'un n'a pas répondu à la recherche : une agence entière, ou un hôtel d'une agence.
+
+   @param hotel null quand c'est l'agence elle-même qui est en défaut
  */
 public record Incident(String agence, String hotel, Cause cause, String detail) {
 

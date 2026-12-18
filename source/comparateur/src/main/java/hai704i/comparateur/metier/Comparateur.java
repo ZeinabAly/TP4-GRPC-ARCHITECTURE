@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Le métier du comparateur : la SEULE chose que connaissent la CLI et l'interface graphique. Il
- * interroge plusieurs agences en parallèle, agrège, classe par prix, et dirige chaque consultation ou
- * réservation vers l'agence qui a proposé l'offre. Aucune classe gRPC.
+   Le métier du comparateur : la SEULE chose que connaissent la CLI et l'interface graphique. Il
+   interroge plusieurs agences en parallèle, agrège, classe par prix et dirige chaque consultation ou
+   réservation vers l'agence qui a proposé l'offre. Aucune classe gRPC.
  */
 public class Comparateur {
 

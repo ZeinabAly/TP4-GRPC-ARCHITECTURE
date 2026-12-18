@@ -24,13 +24,6 @@ import org.springframework.stereotype.Service;
 
 /**
  * La couche d'accès gRPC de l'hôtel (l'équivalent du contrôleur REST du TP 3).
- *
- * <p>Elle hérite de la classe ENGENDRÉE {@code HotelImplBase} ; parce que c'est un bean Spring, le
- * démarreur gRPC l'enregistre tout seul dans le serveur. Son travail : traduire un message en appel
- * du service métier, et le résultat (ou le refus) en réponse gRPC.
- *
- * <p>Règle tenue partout : chaque appel se termine par EXACTEMENT UN événement terminal,
- * {@code onCompleted()} ou {@code onError(...)}, jamais les deux.
  */
 @Service
 public class ServiceHotelGrpc extends HotelGrpc.HotelImplBase {
@@ -49,7 +42,7 @@ public class ServiceHotelGrpc extends HotelGrpc.HotelImplBase {
     @Override
     public void rechercher(RechercherRequete r, StreamObserver<RechercherReponse> reponse) {
         repondre(reponse, () -> {
-            // hasXxx() : le champ a-t-il été POSÉ par l'appelant ? C'est ce que permet « optional ».
+            // hasXxx() : le champ a-t-il été POSÉ par l'appelant ? Rôle de "optional".
             Long plafond = r.hasPrixMaxCentimes() ? r.getPrixMaxCentimes() : null;
             ServiceHotel.ResultatRecherche res = service.rechercher(ContexteAppel.identite(),
                     r.getSejour().getDateArrivee(), r.getSejour().getDateDepart(),
@@ -94,15 +87,14 @@ public class ServiceHotelGrpc extends HotelGrpc.HotelImplBase {
         });
     }
 
-    // ------------------------------------------------------------- commun
+    // ------------------------- commun ------------------------------------
 
     /**
-     * Calcule la réponse, PUIS l'envoie. Le calcul peut échouer ; l'envoi n'est fait qu'une fois
-     * le résultat connu. Ainsi onError et onCompleted ne se suivent jamais.
-     *
-     * <p>La latence simulée vient APRÈS le calcul : pour une réservation, le travail est fait (et
-     * enregistré) quand la réponse part en retard. Si la deadline de l'agence expire entre-temps,
-     * l'agence ne sait pas si la réservation a eu lieu : c'est exactement le cas qui exige le rejeu.
+     Calcule la réponse, PUIS l'envoie. Le calcul peut échouer ; l'envoi n'est fait qu'une fois
+     le résultat connu. Ainsi onError et onCompleted ne se suivent jamais.
+     La latence simulée vient APRÈS le calcul : pour une réservation, le travail est fait (et
+     enregistré) quand la réponse part en retard. Si la deadline de l'agence expire entre-temps,
+     l'agence ne sait pas si la réservation a eu lieu : c'est exactement le cas qui exige le rejeu.
      */
     private <T> void repondre(StreamObserver<T> reponse, Supplier<T> calcul) {
         if (reponse instanceof ServerCallStreamObserver<?> flux) {
@@ -141,7 +133,7 @@ public class ServiceHotelGrpc extends HotelGrpc.HotelImplBase {
             return statut.withDescription(refus.getMessage()).asRuntimeException();
         }
         // Une erreur imprévue : on la journalise ICI et on ne la décrit pas au client
-        // (ni trace, ni message interne).
+
         JOURNAL.error("erreur imprévue", e);
         return Status.INTERNAL.withDescription("erreur interne de l'hôtel").asRuntimeException();
     }

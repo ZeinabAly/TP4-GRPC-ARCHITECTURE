@@ -3,9 +3,9 @@ package hai704i.comparateur.metier;
 import java.util.List;
 
 /**
- * Ce que le comparateur envoie à son interface (CLI ou fenêtre). Les méthodes sont appelées UNE à la
- * fois, dans l'ordre d'arrivée, par un fil dédié : l'interface n'a rien à synchroniser, mais une fenêtre
- * Swing doit repasser par le fil graphique (SwingUtilities.invokeLater).
+  Ce que le comparateur envoie à son interface (CLI ou fenêtre). Les méthodes sont appelées UNE à la
+  fois, dans l'ordre d'arrivée, par un fil dédié : l'interface n'a rien à synchroniser, mais une fenêtre
+  Swing doit repasser par le fil graphique (SwingUtilities.invokeLater).
  */
 public interface EcouteurRecherche {
 

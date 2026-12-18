@@ -4,11 +4,7 @@ import hai704i.hotel.serveur.domaine.Identite;
 import io.grpc.Context;
 
 /**
- * Ce que l'intercepteur lit dans les métadonnées et transmet au service par le Context gRPC.
- *
- * <p>Un service gRPC ne reçoit que la requête et l'observateur de réponse : il ne voit pas les
- * métadonnées de l'appel. Seul un intercepteur les voit, et les dépose dans le Context, attaché
- * au fil d'exécution de l'appel.
+  Ce que l'intercepteur lit dans les métadonnées et transmet au service par le Context gRPC
  */
 final class ContexteAppel {
 

@@ -46,17 +46,7 @@ import javax.swing.SwingWorker;
 import javax.swing.WindowConstants;
 
 /**
- * L'interface graphique du comparateur (bonus E).
- *
- * <p>Deux règles tenues partout :
- * <ol>
- *   <li><b>Aucun gestionnaire d'événement ne contient d'appel gRPC.</b> Cette classe n'importe rien de
- *       {@code io.grpc} ni du contrat : elle parle au {@link Comparateur} (métier), exactement comme la
- *       console. La couche cliente gRPC est la même pour les deux.</li>
- *   <li><b>La fenêtre ne se fige jamais.</b> La recherche est lancée sans bloquer (le métier a ses propres
- *       fils) et ses résultats reviennent par {@code SwingUtilities.invokeLater} ; consulter, photo et
- *       réserver, qui attendent le réseau, tournent dans un {@link SwingWorker}.</li>
- * </ol>
+  L'interface graphique du comparateur (bonus E).
  */
 public class FenetreComparateur extends JFrame {
 
@@ -130,7 +120,7 @@ public class FenetreComparateur extends JFrame {
 
         incidents.setEditable(false);
         JScrollPane defilementIncidents = new JScrollPane(incidents);
-        defilementIncidents.setBorder(BorderFactory.createTitledBorder("Incidents : qui n'a pas répondu, et pourquoi"));
+        defilementIncidents.setBorder(BorderFactory.createTitledBorder("Incidents : qui n'a pas répondu et pourquoi"));
 
         JSplitPane milieu = new JSplitPane(JSplitPane.VERTICAL_SPLIT, defilementOffres, defilementIncidents);
         milieu.setResizeWeight(0.8);

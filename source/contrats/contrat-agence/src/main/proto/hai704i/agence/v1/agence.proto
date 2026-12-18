@@ -1,9 +1,9 @@
 // Contrat de l'agence (TP 4, HAI704I, étape A5).
 //
-// L'agence est un SERVEUR pour le comparateur, et un CLIENT pour les hôtels. Ce contrat
+// L'agence est un SERVEUR pour le comparateur et un CLIENT pour les hôtels. Ce contrat
 // est le sien : le comparateur ne connaît PAS celui de l'hôtel (il ne dépend que de ce
 // fichier). C'est pourquoi Sejour, Personne et la photo sont redéclarés ici : deux
-// contrats indépendants peuvent évoluer séparément, et l'agence reste libre de montrer au
+// contrats indépendants peuvent évoluer séparément et l'agence reste libre de montrer au
 // comparateur autre chose que ce que l'hôtel lui dit.
 syntax = "proto3";
 
@@ -15,7 +15,7 @@ option java_outer_classname = "AgenceProto";
 
 service Agence {
   // FLUX SERVEUR : chaque offre est envoyée dès que l'hôtel qui la propose a répondu,
-  // sans attendre le plus lent. Voir EvenementRecherche.
+  // sans attendre le plus lent.
   rpc Rechercher(RechercherRequete) returns (stream EvenementRecherche);
 
   rpc Consulter(ConsulterRequete) returns (ConsulterReponse);
@@ -77,7 +77,7 @@ message HotelEnEchec {
   string detail = 4;         // phrase lisible pour un humain
 }
 
-// Pourquoi un hôtel n'a pas répondu. Un refus métier n'est pas une panne, et un hôtel
+// Pourquoi un hôtel n'a pas répondu. Un refus métier n'est pas une panne et un hôtel
 // injoignable n'est pas un hôtel lent : chaque cas demande une réaction différente.
 enum CauseEchec {
   CAUSE_NON_PRECISEE = 0;    // valeur par défaut proto3 : jamais envoyée volontairement

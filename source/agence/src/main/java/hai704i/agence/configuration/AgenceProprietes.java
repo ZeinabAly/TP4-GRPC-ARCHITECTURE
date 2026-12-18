@@ -5,11 +5,7 @@ import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
-/**
- * Tout ce qui distingue une agence d'une autre : son identité chez les hôtels (id + secret), et la
- * LISTE des hôtels qu'elle interroge (code, nom, adresse:port). Ajouter un hôtel = une ligne dans
- * config/agence-XXX.properties, sans recompiler.
- */
+/** Tout ce qui distingue une agence d'une autre */
 @ConfigurationProperties(prefix = "agence")
 public record AgenceProprietes(
         String id,
@@ -25,6 +21,6 @@ public record AgenceProprietes(
         hotels = hotels == null ? List.of() : hotels;
     }
 
-    /** @param cible « hote:port », sans http:// */
+    /** cible « hote:port », sans http:// */
     public record HotelConfig(String code, String nom, String cible) { }
 }

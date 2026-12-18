@@ -10,9 +10,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Une fausse agence, pour tester le métier du comparateur (et dessiner la fenêtre) sans réseau :
- * des offres, des incidents d'hôtels, une panne d'agence, une barrière pour la rendre lente.
- * Elle imite aussi l'hôtel : une même clé de réservation rend la même référence (rejeu).
+  Une fausse agence, pour tester le métier du comparateur (et dessiner la fenêtre) sans réseau :
+  des offres, des incidents d'hôtels, une panne d'agence, une barrière pour la rendre lente.
+  Elle imite aussi l'hôtel : une même clé de réservation rend la même référence (rejeu).
  */
 public class AgenceFactice implements PasserelleAgence {
 

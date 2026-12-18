@@ -34,9 +34,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * La couche cliente gRPC de l'agence, face à un FAUX hôtel écrit ici : l'agence ne dépend pas du
- * projet hôtel, seulement de son contrat. Vérifie : métadonnées jointes, présence explicite du plafond,
- * deadline, et la traduction de CHAQUE statut dans le vocabulaire de l'agence.
+ * La couche cliente gRPC de l'agence, face à un FAUX hôtel écrit ici
  */
 class ClientHotelTest {
 

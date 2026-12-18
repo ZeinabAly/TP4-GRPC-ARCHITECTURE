@@ -1,9 +1,7 @@
 package hai704i.agence.metier;
 
 /**
- * Ce que le métier de l'agence attend d'UN hôtel. Aucune classe gRPC ici : la réalisation réseau
- * (hotel/ClientHotel) est la seule à connaître les stubs ; les tests utilisent de faux hôtels.
- * Chaque méthode peut lever {@link EchecHotel}.
+ * Ce que le métier de l'agence attend d'UN hôtel
  */
 public interface PasserelleHotel {
 

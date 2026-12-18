@@ -13,11 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.DisposableBean;
 
 /**
- * UN canal par hôtel, créé UNE fois au démarrage, réutilisé par tous les appels et FERMÉ à l'arrêt
- * (méthode {@code destroy}, appelée par Spring). Un canal gère les connexions HTTP/2 et se
- * reconnecte tout seul quand l'hôtel redémarre : il ne se connecte qu'au premier appel.
- *
- * <p>La liste des hôtels vient de la configuration : en ajouter un ne demande aucune recompilation.
+  Un canal par hôtel, créé UNE fois au démarrage, réutilisé par tous les appels et FERMÉ à l'arrêt
  */
 public class ConnexionsHotels implements DisposableBean {
 

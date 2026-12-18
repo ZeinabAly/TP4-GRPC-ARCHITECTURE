@@ -19,15 +19,9 @@ import javax.swing.SwingUtilities;
 
 /**
  * Le processus COMPARATEUR.
- *
- * <pre>
- *   java -jar comparateur/target/comparateur-1.0.0.jar                (console)
- *   java -jar comparateur/target/comparateur-1.0.0.jar --gui          (fenêtre Swing)
- *   ... --config=config/comparateur-complet.properties                (autre liste d'agences)
- * </pre>
- *
- * <p>Un canal par agence, créé ici UNE fois et fermé à l'arrêt. La CLI et la fenêtre reçoivent
- * seulement le {@link Comparateur} (métier) : elles ne voient ni canal, ni stub, ni statut.
+    java -jar comparateur/target/comparateur-1.0.0.jar                (console)
+    java -jar comparateur/target/comparateur-1.0.0.jar --gui          (fenêtre Swing)
+    ... --config=config/comparateur-complet.properties                (autre liste d'agences)
  */
 public class Application {
 

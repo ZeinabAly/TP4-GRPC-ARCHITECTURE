@@ -18,8 +18,8 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
 /**
- * Le métier de l'agence : interroger plusieurs hôtels EN PARALLÈLE, rendre chaque résultat dès qu'il
- * arrive, nommer ceux qui échouent. Aucune classe gRPC ni Protobuf.
+   Le métier de l'agence : interroger plusieurs hôtels EN PARALLÈLE, rendre chaque résultat dès qu'il
+   arrive, nommer ceux qui échouent.
  */
 public class ServiceAgence {
 

@@ -1,8 +1,8 @@
 package hai704i.comparateur.metier;
 
 /**
- * Le signal « j'abandonne » d'une recherche. Le métier l'active ; la couche gRPC, qui sait annuler un
- * appel en cours, s'y abonne avec {@link #surAnnulation(Runnable)}.
+  Le signal « j'abandonne » d'une recherche. Le métier l'active ; la couche gRPC, qui sait annuler un
+  appel en cours, s'y abonne avec {@link #surAnnulation(Runnable)}.
  */
 public final class Annulation {
 

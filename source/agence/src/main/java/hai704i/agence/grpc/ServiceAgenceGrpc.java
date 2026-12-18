@@ -128,9 +128,8 @@ public class ServiceAgenceGrpc extends AgenceGrpc.AgenceImplBase {
     }
 
     /**
-     * L'échec d'un hôtel devient un statut POUR LE COMPARATEUR. Les refus métier passent tels quels ;
-     * une identité refusée par l'hôtel n'est pas celle du comparateur (qui n'a rien fait de mal) : c'est
-     * l'agence qui est mal configurée, donc FAILED_PRECONDITION, et surtout pas UNAUTHENTICATED.
+       L'échec d'un hôtel devient un statut POUR LE COMPARATEUR. Les refus métier passent tels quels ;
+       l'agence est mal configurée, donc FAILED_PRECONDITION et pas UNAUTHENTICATED.
      */
     static StatusRuntimeException versStatut(RuntimeException e) {
         if (e instanceof EchecHotel echec) {
